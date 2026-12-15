@@ -1,0 +1,402 @@
+/* CSS переменные */
+:root {
+    color-scheme: light;
+    --bg-color: #f0f0f0;
+    --surface-color: #ffffff;
+    --primary-color: #007bff;
+    --primary-hover: #0056b3;
+    --text-main: #212529;
+    --text-muted: #6c757d;
+    --border-color: #e5e5e5;
+    --bot-bg: #e9ecef;
+    --user-bg: #007bff;
+    --user-text: #ffffff;
+    --success-color: #28a745;
+    --error-color: #dc3545;
+    --radius-sm: 5px;
+    --radius-md: 10px;
+    --radius-round: 18px;
+    --font-main: sans-serif;
+    --font-size-base: 15px;
+    --font-size-sm: 12px;
+    --chat-height: 400px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-main);
+    font-size: var(--font-size-base);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: var(--bg-color);
+    margin: 0;
+    padding: 16px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Экран регистрации */
+.auth-card {
+    width: 400px;
+    max-width: 100%;
+    background-color: var(--surface-color);
+    border-radius: var(--radius-md);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 24px;
+}
+
+.auth-title {
+    margin: 0 0 6px;
+    font-size: 20px;
+    color: var(--primary-color);
+    text-align: center;
+}
+
+.auth-hint {
+    margin: 0 0 18px;
+    font-size: var(--font-size-sm);
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.auth-input {
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: var(--radius-sm);
+    background-color: var(--surface-color);
+    color: var(--text-main);
+    box-shadow: 0 0 0 1000px var(--surface-color) inset;
+    font-family: inherit;
+    font-size: var(--font-size-base);
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.auth-input:focus {
+    border-color: var(--primary-color);
+}
+
+.auth-input::placeholder {
+    color: var(--text-muted);
+}
+
+/* Убираем тёмную подсветку автозаполнения браузера */
+.auth-input:-webkit-autofill,
+.auth-input:-webkit-autofill:hover,
+.auth-input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px var(--surface-color) inset;
+    -webkit-text-fill-color: var(--text-main);
+    caret-color: var(--text-main);
+    transition: background-color 9999s ease-in-out 0s;
+}
+
+.auth-input:autofill {
+    background-color: var(--surface-color);
+    color: var(--text-main);
+    box-shadow: 0 0 0 1000px var(--surface-color) inset;
+}
+
+.auth-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.primary-btn,
+.secondary-btn {
+    flex: 1;
+    padding: 10px;
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: var(--font-size-base);
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.primary-btn {
+    background-color: var(--primary-color);
+    color: var(--surface-color);
+    border: none;
+}
+
+.primary-btn:hover {
+    background-color: var(--primary-hover);
+}
+
+.primary-btn:active {
+    transform: scale(0.98);
+}
+
+.secondary-btn {
+    background-color: var(--surface-color);
+    color: var(--primary-color);
+    border: 1px solid var(--primary-color);
+}
+
+.secondary-btn:hover {
+    background-color: #eaf3ff;
+}
+
+.secondary-btn:active {
+    transform: scale(0.98);
+}
+
+.form-error {
+    color: var(--error-color);
+    font-size: var(--font-size-sm);
+    min-height: 16px;
+}
+
+/* Контейнер чата */
+.chat-container {
+    width: 400px;
+    max-width: 100%;
+    background-color: var(--surface-color);
+    border-radius: var(--radius-md);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+/* Шапка */
+.chat-header {
+    background-color: var(--primary-color);
+    color: var(--surface-color);
+    padding: 12px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.chat-header h3 {
+    margin: 0;
+    font-size: 14px;
+}
+
+.chat-title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+/* Индикатор статуса */
+.bot-status {
+    display: inline-flex;
+    align-items: center;
+    font-size: var(--font-size-sm);
+    font-weight: normal;
+    margin-left: 8px;
+    opacity: 0.9;
+}
+
+.bot-status::before {
+    content: "";
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: var(--success-color);
+    margin-right: 5px;
+}
+
+.header-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.clear-btn {
+    background: rgba(255, 255, 255, 0.2);
+    color: var(--surface-color);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 5px 9px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: var(--font-size-sm);
+    transition: background 0.2s;
+    white-space: nowrap;
+}
+
+.clear-btn:hover {
+    background: rgba(255, 255, 255, 0.35);
+}
+
+.clear-btn:active {
+    transform: scale(0.97);
+}
+
+/* Окно сообщений */
+.chat-messages {
+    height: var(--chat-height);
+    padding: 15px;
+    overflow-y: auto;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.message {
+    margin-bottom: 15px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.user-message {
+    flex-direction: row-reverse;
+}
+
+.message-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: var(--bot-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    flex-shrink: 0;
+}
+
+.user-message .message-avatar {
+    background-color: #d6e9ff;
+}
+
+.message-text {
+    padding: 8px 12px;
+    border-radius: var(--radius-round);
+    max-width: 70%;
+    word-wrap: break-word;
+    line-height: 1.4;
+}
+
+.user-message .message-text {
+    background-color: var(--user-bg);
+    color: var(--user-text);
+}
+
+.bot-message .message-text {
+    background-color: var(--bot-bg);
+    color: var(--text-main);
+}
+
+/* Индикатор печати */
+.typing-indicator {
+    padding: 10px 15px;
+    display: none;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+.typing-indicator.active {
+    display: flex;
+}
+
+.chat-error {
+    padding: 0 15px;
+}
+
+/* Форма ввода */
+.input-container {
+    display: flex;
+    padding: 10px;
+    gap: 10px;
+}
+
+#user-input {
+    flex-grow: 1;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    background-color: var(--surface-color);
+    color: var(--text-main);
+    box-shadow: 0 0 0 1000px var(--surface-color) inset;
+    outline: none;
+    font-family: inherit;
+    font-size: var(--font-size-base);
+    transition: border-color 0.2s;
+}
+
+#user-input:focus {
+    border-color: var(--primary-color);
+}
+
+#user-input:disabled {
+    background-color: #f5f5f5;
+    cursor: not-allowed;
+}
+
+#user-input::placeholder {
+    color: var(--text-muted);
+}
+
+#send-button {
+    padding: 10px 20px;
+    background-color: var(--primary-color);
+    color: var(--surface-color);
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: var(--font-size-base);
+    transition: background-color 0.2s;
+}
+
+#send-button:hover:not(:disabled) {
+    background-color: var(--primary-hover);
+}
+
+#send-button:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+#send-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Адаптивность */
+@media (max-width: 480px) {
+    body {
+        padding: 0;
+        align-items: stretch;
+    }
+
+    .auth-card {
+        width: 100%;
+        border-radius: 0;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .chat-container {
+        width: 100%;
+        border-radius: 0;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .chat-messages {
+        flex-grow: 1;
+        height: auto;
+    }
+
+    .message-text {
+        max-width: 80%;
+    }
+}

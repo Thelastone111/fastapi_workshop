@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Техподдержка игры</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <!-- Экран регистрации и входа -->
+    <div id="auth-screen" class="auth-card">
+        <h2 class="auth-title">Техподдержка игры</h2>
+        <p class="auth-hint">Зарегистрируйтесь или войдите, чтобы открыть чат</p>
+
+        <form id="auth-form" class="auth-form" novalidate>
+            <input type="text" id="auth-username" class="auth-input" placeholder="Логин (от 3 символов)" autocomplete="username">
+            <input type="password" id="auth-password" class="auth-input" placeholder="Пароль (от 4 символов)" autocomplete="current-password">
+            <div id="auth-error" class="form-error"></div>
+            <div class="auth-actions">
+                <button type="submit" id="login-btn" class="primary-btn">Войти</button>
+                <button type="button" id="register-btn" class="secondary-btn">Регистрация</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Экран чата -->
+    <div id="chat-screen" class="chat-container hidden">
+        <div class="chat-header">
+            <div class="chat-title">
+                <h3>Техподдержка игры</h3>
+                <span class="bot-status">онлайн</span>
+            </div>
+            <div class="header-actions">
+                <button id="logout-btn" class="clear-btn">Выйти</button>
+                <button id="clear-chat" class="clear-btn">Очистить</button>
+            </div>
+        </div>
+
+        <div id="chat-messages" class="chat-messages"></div>
+
+        <div class="typing-indicator" id="typing-indicator">
+            <span class="message-avatar">🤖</span>
+            <div class="typing-text">Бот печатает...</div>
+        </div>
+
+        <div id="chat-error" class="form-error chat-error"></div>
+
+        <div class="input-container">
+            <input type="text" id="user-input" placeholder="Опишите проблему с игрой..." maxlength="2000">
+            <button id="send-button">Отправить</button>
+        </div>
+    </div>
+
+    <script type="module" src="/static/script.js"></script>
+</body>
+</html>
